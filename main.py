@@ -73,12 +73,12 @@ class Item(BaseModel):
     """Item model for creating an item
     Attributes:
         name (str): Name of the item
-        discription (str | None): Description of the item, optional
+        description (str | None): Description of the item, optional
         price (float): Price of the item
         tax (float | None): Tax on the item, optional
     """
     name: str
-    discription: str | None = None
+    description: str | None = None
     price: float
     tax: float | None = None
 
@@ -110,9 +110,8 @@ async def get_friends(friend_id: str | None = Query(
     description="Friend ID is required",
     title="Friend ID",
     alias="friend_id",
-    example="12345",
+    examples=["12345"],
     deprecated=False,
-    response_description="This is a response description for friend_id",
     )):
     # This is a GET request to get friend
     # friend_id is an integer with min length 1 and max length 100
